@@ -500,7 +500,7 @@ FOOTER = """
     </div>
     <div>
       <h3>Contact</h3>
-      <a href="mailto:ines@tanitxr.org">ines@tanitxr.org</a>
+      <a href="mailto:@@CONTACT@@">@@CONTACT@@</a>
     </div>
     <div>
       <h3>Follow</h3>
@@ -974,6 +974,27 @@ AWARDS = [
 
 # ---------------- blog posts ----------------
 POSTS = [
+ dict(slug='washington-and-lee', title='A guest lecture and phone scanning workshop at Washington and Lee',
+   date='October 2026', tag='Tanit XR', img='wlu-1',
+   imgcap="Dr. Ryu's 3D scan of her own head, made with a phone. It came out a little dreamy!",
+   excerpt="I gave a guest lecture to Dr. Soo Yon Ryu's Arts Management class at Washington and Lee University in Lexington, Virginia, and led a hands-on workshop on 3D scanning with a phone.",
+   paras=[
+     "So happy Dr. Soo Yon Ryu invited me to give a guest lecture to her Arts Management class at Washington and Lee University in Lexington, Virginia, on October 27, 2026! I talked about my work in XR and cultural heritage, starting with the basics of VR, AR and XR, and about how Tanit XR volunteers preserve Tunisian heritage in 3D.",
+     "Then we moved to a hands-on phone photogrammetry workshop. Students scanned the objects they brought, plushies, cameras and a tumbler, and a few brave people scanned their own heads, Dr. Ryu included! It's my favorite part: seeing people realize they can make a 3D model with the phone in their pocket.",
+     "Thank you, Dr. Ryu, for having me, and what a beautiful campus!",
+     '<a href="https://tanitxr.org/news/tanit-xr-in-a-washington-and-lee-classroom/"><strong>Read the full story on tanitxr.org &rarr;</strong></a>'],
+   gallery=[('wlu-2', 'Starting with the basics: what VR, AR and XR are.')]),
+ dict(slug='embassy-of-tunisia', title='Tanit XR at the Embassy of Tunisia in Washington, DC',
+   date='October 2026', tag='Tanit XR', img='embassy-1',
+   imgcap='Caroline and me at the Embassy of Tunisia in Washington, DC, a few minutes before our Tanit XR talk.',
+   excerpt="On October 23, 2026, Dr. Caroline Nickerson and I hosted Tanit XR's first in-person event at the Embassy of Tunisia in Washington, DC, about preserving Tunisian heritage in 3D with photogrammetry and Gaussian splatting.",
+   paras=[
+     "My first attempt at official event planning! On October 23, 2026, Dr. Caroline Nickerson and I hosted the first in-person event of Tanit XR, our volunteer community for Tunisian cultural heritage, at the Embassy of Tunisia in Washington, DC. We co-hosted it with the Tunisian American Young Professionals (TAYP), and the room was packed.",
+     "We talked about how Tanit XR trains communities in photogrammetry and Gaussian splatting with nothing more than a phone, so people can preserve their own heritage in 3D, one object at a time, and share it for free.",
+     "It made me so happy to see people from all walks of life come together for Tunisian history and culture. Cultural exchange and supportive communities are what Tanit XR is all about. Thank you to everyone who came, and to TAYP and the Embassy of Tunisia for hosting with us. I hope this is the first of many Tanit XR events in the DC area!",
+     'Caroline wrote the full story of the night, with more photos, on the Tanit XR website. <a href="https://tanitxr.org/news/an-evening-at-the-embassy-of-tunisia/"><strong>Read it on tanitxr.org &rarr;</strong></a>'],
+   gallery=[('embassy-3', 'Caroline talking about community and participatory heritage.'),
+            ('embassy-5', 'A packed room at the Embassy of Tunisia by the end of the night.')]),
  dict(slug='scanning-in-minutes', title='Scanning in minutes, not days',
    date='September 2026', tag='Tools', img='portalcam',
    liurl='https://www.linkedin.com/feed/update/urn:li:activity:7500264787075956736/',
@@ -1493,7 +1514,7 @@ def body_speaking(preview):
 
   <h2 class="sec-title" id="book" style="margin:72px 0 8px">Let's talk</h2>
   <p class="sec-sub">Booking a talk, planning a workshop, or exploring a project — this lands straight in my inbox.</p>
-  <form class="contact-form" action="https://formsubmit.co/ines@tanitxr.org" method="POST">
+  <form class="contact-form" action="https://formsubmit.co/@@CONTACT@@" method="POST">
     <input type="hidden" name="_subject" value="New inquiry from inessaid.com">
     <input type="hidden" name="_template" value="box">
     <input type="hidden" name="_captcha" value="false">
@@ -1592,7 +1613,7 @@ def body_opportunities(preview):
   <div class="btn-row" style="margin-bottom:28px">
     <a class="btn" href="{NEWSLETTER_URL}">Subscribe to the weekly newsletter</a>
     <button class="btn ghost" id="opp-toggle" type="button">Show closed deadlines</button>
-    <a class="btn ghost" href="mailto:ines@tanitxr.org?subject=Feature%20an%20opportunity">Feature your opportunity</a>
+    <a class="btn ghost" href="mailto:@@CONTACT@@?subject=Feature%20an%20opportunity">Feature your opportunity</a>
   </div>
   <div style="overflow-x:auto">
     <table class="opp-table" id="opp-table">
@@ -1669,7 +1690,7 @@ FORM_JS = r'''
     e.preventDefault();
     var fd=new FormData(f),o={};fd.forEach(function(v,k){o[k]=v;});
     var btn=f.querySelector('[type=submit]');if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent='Sending…';}
-    var mail='mailto:ines@tanitxr.org?subject='+encodeURIComponent(o._subject||'Message from inessaid.com')+'&body='+encodeURIComponent(Object.keys(o).filter(function(k){return k[0]!=='_';}).map(function(k){return k+': '+o[k];}).join('\n'));
+    var mail='mailto:@@CONTACT@@?subject='+encodeURIComponent(o._subject||'Message from inessaid.com')+'&body='+encodeURIComponent(Object.keys(o).filter(function(k){return k[0]!=='_';}).map(function(k){return k+': '+o[k];}).join('\n'));
     var done=false,t=setTimeout(function(){if(!done){done=true;location.href=mail;}},8000);
     fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)})
       .then(function(r){return r.ok?r.json():Promise.reject();})
@@ -1749,7 +1770,7 @@ PERSON_JSONLD = """<script type="application/ld+json">
     {"@type": "CollegeOrUniversity", "name": "University of Florida"},
     {"@type": "CollegeOrUniversity", "name": "University of South Florida"}
   ],
-  "email": "mailto:ines@tanitxr.org",
+  "email": "mailto:@@CONTACT@@",
   "knowsAbout": ["Extended Reality", "Augmented Reality", "Virtual Reality", "Cultural Heritage Preservation", "3D Scanning", "Photogrammetry", "Gaussian Splatting", "Climate Art", "Unity"],
   "knowsLanguage": ["English", "Arabic", "French"],
   "nationality": {"@type": "Country", "name": "Tunisia"},
@@ -1945,10 +1966,34 @@ def build_preview():
     print('preview.html written:', len(html)//1024, 'KB')
 
 # ---------------- French & Arabic pages ----------------
+CONTACT_TOKEN = '@@CONTACT@@'
+
+def fill_contact(contact):
+    """The contact address lives in the SITE_CONTACT_EMAIL setting, not in these files."""
+    n = 0
+    paths = [os.path.join(d, f) for d, _, fs in os.walk(OUT) for f in fs
+             if f.endswith(('.html', '.xml', '.json', '.js', '.txt'))]
+    paths.append(os.path.join(ROOT, 'preview.html'))
+    for p in paths:
+        if not os.path.exists(p):
+            continue
+        t = open(p, encoding='utf-8').read()
+        if CONTACT_TOKEN in t:
+            open(p, 'w', encoding='utf-8').write(t.replace(CONTACT_TOKEN, contact))
+            n += 1
+    left = [p for p in paths if os.path.exists(p) and CONTACT_TOKEN in open(p, encoding='utf-8').read()]
+    if left:
+        raise SystemExit(f'BUILD STOPPED: contact placeholder left in {left[:3]}')
+    print(f'contact address filled in {n} files')
+
 if __name__ == '__main__':
+    CONTACT = os.environ.get('SITE_CONTACT_EMAIL', '').strip()
+    if '@' not in CONTACT:
+        raise SystemExit('BUILD STOPPED: set SITE_CONTACT_EMAIL first, so the site keeps its contact address.')
     build_site()
     exec(open(os.path.join(ROOT, 'clean_urls.py'), encoding='utf-8').read())
     clean_urls()
     exec(open(os.path.join(ROOT, 'translate.py'), encoding='utf-8').read())
     translate_site()
     build_preview()
+    fill_contact(CONTACT)

@@ -4,6 +4,9 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
+import os
+
+CONTACT = os.environ.get('SITE_CONTACT_EMAIL') or exit('Set SITE_CONTACT_EMAIL first (see README).')
 
 LAV = HexColor('#8e3a63'); LAV_DEEP = HexColor('#5e2246'); TINT = HexColor('#f8e6e4')
 BLUSH = HexColor('#f9eeda'); PINK = HexColor('#b9486b'); INK = HexColor('#43203a')
@@ -34,7 +37,7 @@ def label(x, y, text):
 y = H - 44 - ph - 30
 y = label(28, y, '✦  Contact')
 c.setFont('Helvetica-Bold', 10.5); c.setFillColor(INK)
-c.drawString(28, y, 'ines@tanitxr.org'); y -= 14
+c.drawString(28, y, CONTACT); y -= 14
 c.setFont('Helvetica', 9.5); c.setFillColor(BODY)
 c.drawString(28, y, 'www.inessaid.com'); y -= 13
 c.drawString(28, y, 'linkedin.com/in/inessaid'); y -= 13
@@ -139,7 +142,7 @@ c.drawImage(img3, x + pw2 + 10, y - ph2, pw3, ph3, preserveAspectRatio=True, anc
 y -= ph2 + 16
 
 c.setFont('Helvetica-Bold', 11); c.setFillColor(LAV_DEEP)
-c.drawString(x, 34, 'Book: ines@tanitxr.org  ·  www.inessaid.com/speaking')
+c.drawString(x, 34, f'Book: {CONTACT}  ·  www.inessaid.com/speaking')
 c.setFont('Helvetica', 8.4); c.setFillColor(MUTED)
 c.drawString(28, 20, '© 2026 Ines Said')
 

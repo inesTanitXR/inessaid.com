@@ -4,7 +4,9 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
-import textwrap
+import textwrap, os
+
+CONTACT = os.environ.get('SITE_CONTACT_EMAIL') or exit('Set SITE_CONTACT_EMAIL first (see README).')
 
 CREAM = HexColor('#fdf3ee'); TINT = HexColor('#f8e6e4'); PLUM = HexColor('#5e2246'); BERRY = HexColor('#8e3a63')
 GOLD = HexColor('#c08a2e'); INK = HexColor('#43203a'); BODY = HexColor('#5c3a4e'); MUTED = HexColor('#a4808f')
@@ -23,7 +25,7 @@ def heading(title):
         new_page()
     c.setFont('Helvetica-Bold', 12.5); c.setFillColor(INK); c.drawString(M, y, title)
     c.setStrokeColor(GOLD); c.setLineWidth(2); c.line(M, y - 5, M + 34, y - 5)
-    y -= 20
+    y -= 18
 
 def entry(left, title, sub='', width=96):
     global y
@@ -34,8 +36,8 @@ def entry(left, title, sub='', width=96):
     if sub:
         c.setFont('Helvetica', 8.8); c.setFillColor(BODY)
         for ln in textwrap.wrap(sub, width):
-            c.drawString(M + 78, y, ln); y -= 11
-    y -= 3
+            c.drawString(M + 78, y, ln); y -= 10.5
+    y -= 2
 
 def new_page():
     global y
@@ -53,7 +55,7 @@ y = H - 64
 c.setFont('Helvetica-Bold', 28); c.setFillColor(INK); c.drawString(M, y, 'Ines Said'); y -= 19
 c.setFont('Helvetica-Bold', 11); c.setFillColor(BERRY); c.drawString(M, y, 'Immersive artist and XR developer'); y -= 17
 c.setFont('Helvetica', 9.3); c.setFillColor(BODY)
-for ln in ('ines@tanitxr.org  ·  www.inessaid.com  ·  linkedin.com/in/inessaid',
+for ln in (f'{CONTACT}  ·  www.inessaid.com  ·  linkedin.com/in/inessaid',
            'Washington, D.C. area and Tunisia  ·  English, Arabic, French'):
     c.drawString(M, y, ln); y -= 12.5
 y -= 8
@@ -116,6 +118,7 @@ for left, t, s in [
 
 heading('Talks and judging')
 for left, t, s in [
+    ('2026', 'Washington and Lee University; Embassy of Tunisia; MetaTr@versal', 'October: guest lecture and phone scanning workshop (Lexington, VA); Tanit XR\'s first in-person event with TAYP (Washington, D.C.); Immersive Media Summit talk on Gaussian splats (online).'),
     ('2026', 'AWE USA, Long Beach', 'From Scans to XR: A Practical Pipeline for Cultural Heritage, with Margarita Johnson. Also spoke at AWE 2022.'),
     ('2026', 'Energy Thought Summit, San Antonio', 'Main stage: photogrammetry for energy and heritage.'),
     ('2026', 'El Jem International Conference, Tunisia', 'Presented Tanit XR at the El Jem Museum, a few steps from the amphitheater.'),

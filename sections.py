@@ -454,6 +454,7 @@ def body_speaking(preview):
     section(date_cards([
         ('27', 'Oct 26', 'Washington and Lee University · Lexington, VA', 'Guest lecture: Technology and Transformation of the Arts', 'A class period with BUS 3835 at the Williams School. The students scanned objects with their phones and saw their own scans in VR a few minutes later.', 'https://tanitxr.org/news/tanit-xr-in-a-washington-and-lee-classroom/'),
         ('23', 'Oct 26', 'Embassy of Tunisia · Washington, D.C.', 'Tunisia &amp; America, Learning Together', 'An evening hosted by the embassy with Tanit XR and TAYP. The story of the project, Dr. Caroline Nickerson on her time in Tunisia, and the collection in VR for the guests.', 'https://tanitxr.org/news/an-evening-at-the-embassy-of-tunisia/'),
+        ('22', 'Oct 26', 'MetaTr@versal · Online', 'Immersive Media Summit: Gaussian splats and Tanit XR', 'A short talk on my work with Gaussian splats and Tanit XR, invited by Evo Heyning for the last session of the Immersive Media Summit series, hosted by Evo Heyning and Julie Smithson.', 'https://luma.com/jp7intbh'),
         ('18', 'Jun 26', 'AWE USA 2026 · Long Beach', 'From Scans to XR: A Practical Pipeline for Cultural Heritage', 'With Margarita Johnson, one of our volunteers at Tanit XR.', 'https://www.awexr.com/usa-2026/speakers/2677-ines-said'),
         ('27', 'Apr 26', 'Energy Thought Summit · San Antonio', 'Photogrammetry for energy &amp; heritage', 'Main stage, with Froliq and Tanit XR.', 'https://energythoughtsummit.com/'),
         ('Apr', '2026', 'El Jem International Conference', 'Presenting Tanit XR at the El Jem Museum', 'Paper published in English, French &amp; Tunisian Arabic.', 'https://tanitxr.org/el-jem-conference/'),
@@ -469,7 +470,7 @@ def body_speaking(preview):
     ], preview), 'Watch', 'Some of my talks', cls='tint') + \
     section(f'<div class="split"><div><p class="sec-kicker">Booking</p><h2 id="book">Let\'s talk</h2>'
             f'<p>Want me to speak, run a workshop or work on a project with you? Send me a message and I\'ll get back to you within a few days!</p><ul class="ticks" style="list-style:none;padding:0">'
-            f'<li style="padding:6px 0 6px 26px;position:relative">&#10022; ines@tanitxr.org</li>'
+            f'<li style="padding:6px 0 6px 26px;position:relative">&#10022; @@CONTACT@@</li>'
             f'<li style="padding:6px 0 6px 26px;position:relative">&#10022; Based in D.C. and Tunisia, and happy to travel</li></ul></div>'
             f'<div>{form}</div></div>')
 
@@ -491,6 +492,7 @@ def body_press(preview):
     ], buttons=[('Read on Al Jazeera', AJ), ('About Tanit XR', href('p-tanit-xr', preview))]) + \
     section(quote_cards([
         ('Video · Spatial Creator Spotlight · 2026', 'My episode of Spatial Creator Spotlight', 'A conversation about my journey, Tanit XR and using XR for good. The full episode is on YouTube!', 'https://youtu.be/CY6u3LGEN3E', 'Watch'),
+        ('Podcast · Voices of VR · 2026', 'Episode #1728 with Kent Bye', "Kent Bye interviewed me at AWE USA 2026 about phone-based reality capture, our volunteers and Tunisian heritage at risk.", 'https://voicesofvr.com/1728-preserving-tunisian-cultural-heritage-with-tanit-xr-reality-capture', 'Listen'),
         ('Video · Niantic Spatial · 2026', 'Nathan Bowser interviews Ines about Tanit XR', "Niantic Spatial talked to me about our volunteer community and our scans at the El Jem Amphitheater.", 'https://www.linkedin.com/feed/update/urn:li:activity:7488488682652495873/', 'Watch'),
         ('Magazine · Carthage Magazine', "Preserving Tunisia's heritage through immersive technology", 'A feature on Tanit XR, its volunteers and its open archive.', 'https://carthagemagazine.com/tanit-xr-preserving-tunisias-heritage-through-immersive-technology/', 'Read'),
         ('TV · ABC 20 WCJB · 2022', 'UF launches "Covid Reflections"', 'Local TV covers the AR public art project paired with vaccine clinics.', 'https://www.wcjb.com/2022/04/11/university-florida-launches-covid-reflections-project-utilizing-ai-increase-vaccination/', 'Watch'),
