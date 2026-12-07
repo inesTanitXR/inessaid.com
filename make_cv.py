@@ -118,6 +118,7 @@ for left, t, s in [
 
 heading('Talks and judging')
 for left, t, s in [
+    ('2026', 'EMERGE, University of Florida (online)', 'December: Machine Learning & Citizen Science talk and Q&A on Tanit XR; EMERGE is built on NASA\'s GLOBE Observer and supported by ESIP.'),
     ('2026', 'Washington and Lee University; Embassy of Tunisia; MetaTr@versal', 'October: guest lecture and phone scanning workshop (Lexington, VA); Tanit XR\'s first in-person event with TAYP (Washington, D.C.); Immersive Media Summit talk on Gaussian splats (online).'),
     ('2026', 'AWE USA, Long Beach', 'From Scans to XR: A Practical Pipeline for Cultural Heritage, with Margarita Johnson. Also spoke at AWE 2022.'),
     ('2026', 'Energy Thought Summit, San Antonio', 'Main stage: photogrammetry for energy and heritage.'),

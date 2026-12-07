@@ -452,6 +452,7 @@ def body_speaking(preview):
         ('people', 'Women in XR', 'How I got into XR, and the women who helped me on the way.', None, ''),
     ]), 'Topics', 'What I love talking about') + \
     section(date_cards([
+        ('3', 'Dec 26', 'EMERGE · University of Florida · Online', 'Machine Learning &amp; Citizen Science: Tanit XR', "A lunch-and-learn talk and Q&amp;A about Tanit XR for EMERGE, the University of Florida citizen science project built on NASA's GLOBE Observer and supported by ESIP.", None),
         ('27', 'Oct 26', 'Washington and Lee University · Lexington, VA', 'Guest lecture: Technology and Transformation of the Arts', 'A class period with BUS 3835 at the Williams School. The students scanned objects with their phones and saw their own scans in VR a few minutes later.', 'https://tanitxr.org/news/tanit-xr-in-a-washington-and-lee-classroom/'),
         ('23', 'Oct 26', 'Embassy of Tunisia · Washington, D.C.', 'Tunisia &amp; America, Learning Together', 'An evening hosted by the embassy with Tanit XR and TAYP. The story of the project, Dr. Caroline Nickerson on her time in Tunisia, and the collection in VR for the guests.', 'https://tanitxr.org/news/an-evening-at-the-embassy-of-tunisia/'),
         ('22', 'Oct 26', 'MetaTr@versal · Online', 'Immersive Media Summit: Gaussian splats and Tanit XR', 'A short talk on my work with Gaussian splats and Tanit XR, invited by Evo Heyning for the last session of the Immersive Media Summit series, hosted by Evo Heyning and Julie Smithson.', 'https://luma.com/jp7intbh'),
