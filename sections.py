@@ -321,7 +321,7 @@ def body_about(preview):
     section(split(collage([('statue-pose', 'Ines matching poses with an ancient statue'),
                            ('mosaic-portrait', 'Ines in front of an ancient mosaic'),
                            ('el-jem', 'Ines at the El Jem Amphitheater'),
-                           ('neapolis-swim', 'Searching for sunken Neapolis')]),
+                           ('ines-snorkel', 'Searching for sunken Neapolis')]),
         'What I do', 'What I work on',
         ["I founded <strong>Tanit XR</strong>, a volunteer community that scans Tunisia's endangered heritage in 3D, one object at a time. "
          "Our volunteers have already published more than 100 free 3D models!",

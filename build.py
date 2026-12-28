@@ -737,7 +737,7 @@ POL_CAPS = {
     'ets-stage': 'ETS main stage', 'stage': 'ELLEvate talk',
     'workshop': 'workshop day', 'awe-team': 'team Tanit &#9825;',
     'news-abc': 'on the news!', 'carthage-mag': 'Carthage Magazine',
-    'neapolis-swim': 'finding Neapolis', 'portalcam': 'scanning time',
+    'ines-snorkel': 'finding Neapolis', 'portalcam': 'scanning time',
     'tanit-archive': 'open archive', 'heat': 'my wall at HEAT', 'heat-door': 'HEAT exhibition',
     'futures-wide': 'Smithsonian FUTURES', 'oracle-demo': 'live demo',
     'froliq-playground': 'soccer time!', 'covid-truck': 'AR outdoors', 'covid-outdoor': 'by the clinic',
@@ -780,7 +780,7 @@ BANNER_IMG = {
     'about': ('statue-pose', 'mosaic-portrait'), 'projects': ('el-jem', 'oracle-booth'),
     'awards': ('auggie-finalist', 'ee30'), 'speaking': ('ets-stage', 'stage'),
     'opportunities': ('workshop', 'awe-team'), 'press': ('news-abc', 'carthage-mag'),
-    'blog': ('neapolis-swim', 'portalcam'),
+    'blog': ('ines-snorkel', 'portalcam'),
 }
 
 def bannerize(page, html, preview=False):
@@ -1006,7 +1006,7 @@ POSTS = [
      "For Tanit XR this is huge. We can scan many more objects in one trip, before they're gone. If you've been using the PortalCam and have tips or suggestions, I'm happy to hear them!"]),
 
  dict(slug='sunken-city', title='Looking for a sunken city before breakfast',
-   date='August 2026', tag='Tanit XR', img='neapolis-swim',
+   date='August 2026', tag='Tanit XR', img='ines-snorkel',
    liurl='https://www.linkedin.com/feed/update/urn:li:activity:7493771371995377664/',
    imgcap='Scanning the surface of the sea above Neapolis at 6 AM.',
    excerpt='We took a paddle boat out at 6 AM to look for the underwater ruins of ancient Neapolis, a Roman city 15 minutes from my house.',
@@ -1157,7 +1157,7 @@ SQUIGGLE = ('<svg class="squiggle" viewBox="0 0 1200 22" preserveAspectRatio="no
             'T 950 11 T 1000 11 T 1050 11 T 1100 11 T 1150 11 T 1200 11"/></svg>')
 
 HOME_WALL = [
-    ('neapolis-swim', 'Searching the sea above the sunken city of Neapolis', 'Looking for a sunken city near my hometown.'),
+    ('ines-snorkel', 'Searching the sea above the sunken city of Neapolis', 'Looking for a sunken city near my hometown.'),
     ('el-jem', 'Ines Said at the El Jem Amphitheater in Tunisia', 'The El Jem Amphitheater, one of my favorite places.'),
     ('froliq-playground', 'The Froliq team at the AWE playground', 'Soccer day with the Froliq team at AWE!'),
     ('workshop', 'Teaching a classroom workshop', 'Teaching a workshop.'),
