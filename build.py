@@ -550,6 +550,7 @@ PROJECTS = [
    embeds_heading='Explore the collection in 3D',
    embeds=[dict(kind='page', id='https://tanitxr.org/explore/', title='Explore every object our volunteers scanned, live from tanitxr.org. Open it full screen')],
    links=[('tanitxr.org', 'https://tanitxr.org'),
+          ('Our 2026, the Tanit XR year in review', 'https://tanitxr.org/year-2026/'),
           ('Volunteer with Tanit XR', 'https://tanitxr.org/volunteer/'),
           ('Donate via our fiscal sponsor, Florida Community Innovation', 'https://donors.tuesday.app/campaign/CMLPDTO')],
    gallery=[('tanit-archive', 'The open archive: 3D-scanned artifacts, free for everyone.'),
@@ -972,6 +973,19 @@ AWARDS = [
 
 # ---------------- blog posts ----------------
 POSTS = [
+ dict(slug='tanit-xr-2026', title="Tanit XR's 2026: a year of scanning Tunisian heritage, and our first grant",
+   date='December 2026', tag='Tanit XR', img='tanit-2026',
+   imgcap='Our 2026, the Tanit XR year in review.',
+   excerpt="This year more than a hundred of us scanned Tunisia's cultural heritage in 3D with our phones and gave it away for free. Tanit XR put the whole year on one page, and we closed it with our first grant, from the Awesome Foundation in Washington, DC.",
+   paras=[
+     "What a year for Tanit XR! More than a hundred people, from Tunis to Tokyo, scanned Tunisian cultural heritage in 3D with nothing but their phones, and every model went out for free. The team put the whole year on one interactive page, Our 2026, and Nura, our guide, walks you through it.",
+     "It started in January with Storm Harry, which stripped the sand off the coast at Nabeul and uncovered parts of ancient Neapolis. Melek Said and Youssef Lakdhar went out with their phones and scanned them within days. After that came free 3D models of statues, stelae, mosaics and capitals from Carthage and beyond, a virtual museum modelled by volunteers who have never been to Tunisia, two free courses on phone photogrammetry and Gaussian splatting taught by Mark Jeffcock, field trips to Kerkouane, Sejnane and Oudhna, and talks in 10 cities on 2 continents, from Reality Hack at MIT to AWE USA in Long Beach.",
+     "The idea also travelled. The Unique Mappers in Nigeria started scanning their own heritage, Imad scanned the cliff cells of Wadi el-Habis in Lebanon, and people in our courses scanned a chapel in Malta, a street in Lagos and a house in Khartoum.",
+     "And we ended the year with our first grant! The Awesome Foundation in Washington, DC gave Tanit XR $1,000 for Scan What Matters, where families will bring their own treasures and leave with them scanned in 3D. Until now, the trips, the tools and the hosting all came out of our own pockets, so this one means a lot. Thank you for believing in us first.",
+     "Thank you to every volunteer who showed up on a Thursday call this year, and to Florida Community Innovation, our fiscal sponsor. Here is to 2027!",
+     '<a href="https://tanitxr.org/year-2026/"><strong>Step through Our 2026 on tanitxr.org &rarr;</strong></a>'],
+   gallery=[('tanit-2026-museum', 'Inside the Tanit XR virtual museum, modelled by volunteers.'),
+            ('tanit-2026-field', 'Scanning a statue in the field with a phone.')]),
  dict(slug='washington-and-lee', title='A guest lecture and phone scanning workshop at Washington and Lee',
    date='October 2026', tag='Tanit XR', img='wlu-1',
    imgcap="Dr. Ryu's 3D scan of her own head, made with a phone. It came out a little dreamy!",

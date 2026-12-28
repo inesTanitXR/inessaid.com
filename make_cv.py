@@ -83,6 +83,7 @@ entry('2015 – 19', 'B.E. Computer Science', 'University of South Florida. Exch
 heading('Awards and recognition')
 for left, t, s in [
     ('2026', 'Auggie Awards finalist, Best Societal Impact', 'Augmented World Expo, for Tanit XR.'),
+    ('', 'Awesome Foundation grant, Washington, DC', 'Tanit XR\'s first grant: $1,000 for Scan What Matters.'),
     ('2025', 'EE 30 Under 30, Class of 2025', 'North American Association for Environmental Education (NAAEE).'),
     ('2023', 'Best Paper Award, IEEE ISEC 2023', 'Developing Mini VR Game Engines as an Engaging Learning Method (with A. Barmpoutis and W. Guo).'),
     ('', 'Excellence Award, GFAA Biennial', 'For Shadows of Tomorrow, presented by Miami Chief Heat Officer Jane Gilbert and author Jeff Goodell.'),
