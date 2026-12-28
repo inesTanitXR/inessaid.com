@@ -1016,7 +1016,6 @@ POSTS = [
      "Neapolis was destroyed by an earthquake in 365 AD. It sits near my hometown, Nabeul, just a 15-minute walk from my house. This is why I love Tanit XR. Tunisia has so many stories, on land and under the sea, and sharing them is the best part!",
      "(My GoPro broke the second it touched the water, so no underwater shots this time.)"],
    gallery=[('neapolis-2', 'Out on the water at 6 AM.'),
-            ('neapolis-3', 'Scanning the surface for shapes below.'),
             ('neapolis-4', 'The expedition vessel, mermaid tail included.')]),
 
  dict(slug='tanit-xr-turns-one', title='Tanit XR turns one',

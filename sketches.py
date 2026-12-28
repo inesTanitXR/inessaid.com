@@ -29,6 +29,11 @@ SKETCH_SYMBOLS = {
  'palette': '''<symbol id="sk-palette" viewBox="0 0 90 80"><path d="M44 6C22 6 6 20 6 40s16 30 32 30c8 0 8-6 6-10s0-8 6-8h10c14 0 24-8 24-22C84 16 66 6 44 6zM26 30a4 4 0 1 0 .1 0M40 18a4 4 0 1 0 .1 0M58 18a4 4 0 1 0 .1 0M68 32a4 4 0 1 0 .1 0M62 62l22-24"/></symbol>''',
 }
 
+# Ines's own pencil drawings (from her 100-days sketchbook), turned into transparent PNGs in web/.
+# They are drawn as CSS masks so they pick up the same tint as the line doodles.
+# To add a new one: drop web/sk-NAME.png in and add NAME: (width px, width/height) here.
+SKETCH_DRAWINGS = {'suitcase': (172, 424 / 230), 'burner': (112, 349 / 446), 'cans': (114, 284 / 313)}
+
 SKETCH_SPRITE = ('<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">'
                  + ''.join(SKETCH_SYMBOLS.values()) + '</svg>')
 
@@ -38,6 +43,9 @@ SKETCH_CSS = '''
 .sk.gold{stroke:var(--gold);opacity:.24}
 .band.deep .sk,.cta-end .sk,footer .sk{stroke:#f3dcd6;opacity:.14}
 .band.deep .sk.gold,.cta-end .sk.gold,footer .sk.gold{stroke:#e8cd96;opacity:.2}
+.sk.drawn{background:var(--lav);opacity:.34;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.sk.drawn.gold{background:var(--gold);opacity:.4}
+.band.deep .sk.drawn,.cta-end .sk.drawn,footer .sk.drawn{background:#f3dcd6;opacity:.22}
 .has-sk{position:relative}
 .has-sk>.wrap{position:relative;z-index:1}
 @media(max-width:820px){.sk{transform:scale(.7)}}
@@ -53,6 +61,10 @@ _SIZES = {'column': 104, 'amphora': 96, 'jasmine': 100, 'shell': 96, 'wave': 170
 _ROT = [-14, -8, -4, 5, 9, 15]
 
 def sketch_svg(name, style='', cls='', rot=0):
+    if name in SKETCH_DRAWINGS:
+        w, ar = SKETCH_DRAWINGS[name]
+        return (f'<span class="sk drawn {cls}" style="{style};width:{w}px;aspect-ratio:{ar:.3f};'
+                f'transform:rotate({rot}deg);--m:url(web/sk-{name}.png)" aria-hidden="true"></span>')
     w = _SIZES[name]
     return (f'<svg class="sk {cls}" style="{style};width:{w}px;transform:rotate({rot}deg)" aria-hidden="true">'
             f'<use href="#sk-{name}"/></svg>')
@@ -70,7 +82,7 @@ def _pick(seed, n, k):
 
 def sketch_layer(seed, names=None, count=3, force=None):
     """A deterministic little scatter of doodles for one section."""
-    pool = names or list(SKETCH_SYMBOLS)
+    pool = names or (list(SKETCH_SYMBOLS) + list(SKETCH_DRAWINGS))
     idx = _pick(seed, len(pool), count)
     if force and force in pool and pool.index(force) not in idx:
         idx[0] = pool.index(force)
@@ -94,7 +106,9 @@ def sketchify(page, html):
         if 'has-sk' in tag:
             return m.group(0)
         tag = tag.replace('class="', 'class="has-sk ', 1)
-        return f'<{tag}>' + sketch_layer(f'{page}-{n[0]}', force='ines' if n[0] in (1, 4) else None)
+        drawn = list(SKETCH_DRAWINGS)
+        force = 'ines' if n[0] in (1, 4) else drawn[(len(page) + n[0]) % len(drawn)] if n[0] % 2 == 0 else None
+        return f'<{tag}>' + sketch_layer(f'{page}-{n[0]}', force=force)
     html = _SECTION_RE.sub(rep, html)
-    html = html.replace('<footer><div class="wrap">', '<footer class="has-sk">' + sketch_layer(page + '-footer', ['jasmine', 'olive', 'wave', 'shell', 'boat', 'star', 'fish', 'orange', 'ines', 'khamsa', 'khlala', 'eye'], force='ines') + '<div class="wrap">', 1)
+    html = html.replace('<footer><div class="wrap">', '<footer class="has-sk">' + sketch_layer(page + '-footer', ['jasmine', 'olive', 'wave', 'shell', 'boat', 'star', 'fish', 'orange', 'ines', 'khamsa', 'khlala', 'eye', 'burner', 'suitcase', 'cans'], force='ines') + '<div class="wrap">', 1)
     return html.replace('<body>', '<body>' + SKETCH_SPRITE, 1)
