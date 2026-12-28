@@ -62,8 +62,8 @@ h1,h2,h3{font-weight:400 !important}
 .side-photo img{border-radius:18px 42px 24px 38px/34px 20px 42px 26px;border:8px solid #fff;box-shadow:0 10px 28px rgba(67,32,58,.16)}
 .detail-hero img{border-radius:22px 48px 26px 44px/40px 24px 46px 28px}
 .photo-band img{border:6px solid #fff2}
-.tanit-mark{display:block;margin:0 auto 18px;width:30px;height:38px;opacity:.9}
-.tanit-mark path,.tanit-mark circle,.tanit-mark line{stroke:#d8a9a0;stroke-width:2;fill:none;stroke-linecap:round}
+.tanit-mark{display:block;margin:0 auto 18px;width:32px;height:51px;opacity:.9}
+.tanit-mark path,.tanit-mark circle,.tanit-mark line{stroke:#d8a9a0;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
 /* languages */
 .lang-switch{display:flex;gap:10px;align-items:center;font-size:.78rem;font-weight:700}
 .lang-switch a{color:var(--muted)}
@@ -485,12 +485,10 @@ def nav_html(active, preview, lang='en'):
 
 FOOTER = """
 <footer><div class="wrap">
-  <svg class="tanit-mark" viewBox="0 0 30 38" aria-hidden="true">
-    <circle cx="15" cy="6" r="4"/>
-    <line x1="3" y1="15" x2="27" y2="15"/>
-    <line x1="3" y1="15" x2="3" y2="11"/>
-    <line x1="27" y1="15" x2="27" y2="11"/>
-    <path d="M15 12 L5 34 H25 Z"/>
+  <svg class="tanit-mark" viewBox="0 0 30 48" aria-hidden="true">
+    <path d="M3.55 15.07A11.05 13.51 0 0 1 25.65 15.07A11.05 6.07 0 0 0 3.55 15.07z"/>
+    <circle cx="14.66" cy="20.51" r="5.32"/>
+    <path d="M0.69 27.78H29.31M14.71 29.78L4.41 47.13H25.99z"/>
   </svg>
   <div class="foot-grid">
     <div>
